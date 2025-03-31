@@ -1216,15 +1216,15 @@
 		};
 	};
 
-	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
-		pins = "gpio116", "gpio117";
+	wcn_sw_en: wcn-sw-en-state {
+		pins = "gpio214";
 		function = "gpio";
 		drive-strength = <2>;
 		bias-disable;
 	};
 
-	wcn_sw_en: wcn-sw-en-state {
-		pins = "gpio214";
+	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
+		pins = "gpio116", "gpio117";
 		function = "gpio";
 		drive-strength = <2>;
 		bias-disable;
