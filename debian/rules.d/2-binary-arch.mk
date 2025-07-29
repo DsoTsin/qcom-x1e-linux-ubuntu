@@ -172,14 +172,32 @@ ifeq ($(do_linux_tools),true)
  endif
 endif
 
-	# The main image
-	install -m600 -D $(build_dir)/$(kernfile) \
-		$(pkgdir_bin)/boot/$(instfile)-$(abi_release)-$*
 	install -d $(pkgdir)/boot
 	install -m644 $(build_dir)/.config \
 		$(pkgdir)/boot/config-$(abi_release)-$*
 	install -m600 $(build_dir)/System.map \
 		$(pkgdir)/boot/System.map-$(abi_release)-$*
+
+ifeq ($(do_stubble),true)
+	# Build kernel+stub image
+	dtb_files="$$(find $(build_dir)/arch/arm64/boot/dts/qcom/ \
+		  -name "x1*.dtb" -not -name "*-el2.dtb")" \
+        args=""; for f in $${dtb_files}; do args="$${args} --devicetree-auto=$${f}"; done; \
+	/usr/bin/ukify build --linux=$(build_dir)/$(kernfile) \
+	        --stub=/usr/lib/stubble/stubble.efi \
+	        --hwids=/usr/share/stubble/hwids \
+	        --sbat="@/usr/share/stubble/sbat" \
+		$$args \
+	        --output=$(build_dir)/$(kernfile).stubble
+
+	# The main image
+	install -m600 -D $(build_dir)/$(kernfile).stubble \
+		$(pkgdir)/boot/$(instfile)-$(abi_release)-$*
+else
+	# The main image
+	install -m600 -D $(build_dir)/$(kernfile) \
+		$(pkgdir_bin)/boot/$(instfile)-$(abi_release)-$*
+endif
 
 ifeq ($(do_dtbs),true)
 	$(kmake) O=$(build_dir) $(conc_level) dtbs_install \
