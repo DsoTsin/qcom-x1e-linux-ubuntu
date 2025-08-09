@@ -1,3 +1,14 @@
+linux-qcom-x1e (6.16.0-21.21) plucky; urgency=medium
+
+  [ Tobias Heider ]
+  * Rebase onto Ubuntu-6.16.0-13.13 from questing
+  * Build stubble bundled kernel
+
+  [ Aleksandrs Vinarskis ]
+  * arm64: dts: qcom: x1e80100-asus-zenbook-a14: Enable WiFi, Bluetooth
+
+ -- Tobias Heider <tobias.heider@canonical.com>  Sat, 09 Aug 2025 21:42:42 +0200
+
 linux-qcom-x1e (6.16.0-12.12) plucky; urgency=medium
 
   * UBUNTU: Fix Acer Swift 14 AI which was lost in the
