@@ -1,3 +1,10 @@
+linux-qcom-x1e (6.16.0-22.22) plucky; urgency=medium
+
+  * Rebase onto Ubuntu-6.16.0-16.16
+  * Sync Acer Swift DTB from jglathe
+
+ -- Tobias Heider <tobias.heider@canonical.com>  Thu, 21 Aug 2025 13:06:47 +0200
+
 linux-qcom-x1e (6.16.0-21.21) plucky; urgency=medium
 
   [ Tobias Heider ]
