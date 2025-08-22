@@ -991,7 +991,7 @@
 				remote-endpoint = <&edp_panel_in>;
 			};
 		};
-	}
+	};
 };
 
 
