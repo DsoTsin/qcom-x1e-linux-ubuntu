@@ -1,10 +1,10 @@
-linux-qcom-x1e (6.16.0-23.23) plucky; urgency=medium
+linux-qcom-x1e (6.16.0-25.25) plucky; urgency=medium
 
   * Rebase onto Ubuntu-6.16.0-16.16
   * Sync Acer Swift DTB from jglathe
-  * Enable 4-lane DP on most devices
+  * Enable 4-lane DP on x1e devices
 
- -- Tobias Heider <tobias.heider@canonical.com>  Fri, 22 Aug 2025 18:07:47 +0200
+ -- Tobias Heider <tobias.heider@canonical.com>  Fri, 22 Aug 2025 18:44:51 +0200
 
 linux-qcom-x1e (6.16.0-21.21) plucky; urgency=medium
 
