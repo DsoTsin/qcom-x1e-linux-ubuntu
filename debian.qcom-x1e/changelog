@@ -1,4 +1,4 @@
-linux-qcom-x1e (6.16.0-25.25) plucky; urgency=medium
+linux-qcom-x1e (6.16.0-26.26) plucky; urgency=medium
 
   * Rebase onto Ubuntu-6.16.0-16.16
   * Sync Acer Swift DTB from jglathe
